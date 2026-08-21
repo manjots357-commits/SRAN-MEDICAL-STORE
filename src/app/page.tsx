@@ -1,69 +1,125 @@
-import Image from "next/image";
+"use client";
+
+import { Suspense, lazy } from "react";
+import { ScrollScene } from "@/components/sections/ScrollScene";
+
+const LoadingScreen = lazy(() =>
+  import("@/components/ui/LoadingScreen").then((mod) => ({
+    default: mod.LoadingScreen,
+  }))
+);
+const Navbar = lazy(() =>
+  import("@/components/sections/Navbar").then((mod) => ({
+    default: mod.Navbar,
+  }))
+);
+const HeroSection = lazy(() =>
+  import("@/components/sections/Hero3D").then((mod) => ({
+    default: mod.HeroSection,
+  }))
+);
+const WhySranSection = lazy(() =>
+  import("@/components/sections/WhySran").then((mod) => ({
+    default: mod.TrustQualitySection,
+  }))
+);
+const MedicineSearchSection = lazy(() =>
+  import("@/components/sections/MedicineSearch").then((mod) => ({
+    default: mod.MedicineSearchSection,
+  }))
+);
+const PrescriptionUploadSection = lazy(() =>
+  import("@/components/sections/PrescriptionUpload").then((mod) => ({
+    default: mod.PrescriptionUploadSection,
+  }))
+);
+const ReviewsSection = lazy(() =>
+  import("@/components/sections/Reviews").then((mod) => ({
+    default: mod.ReviewsSection,
+  }))
+);
+const GallerySection = lazy(() =>
+  import("@/components/sections/Gallery").then((mod) => ({
+    default: mod.GallerySection,
+  }))
+);
+const LocationHoursSection = lazy(() =>
+  import("@/components/sections/LocationHours").then((mod) => ({
+    default: mod.LocationHoursSection,
+  }))
+);
+const Footer = lazy(() =>
+  import("@/components/sections/Footer").then((mod) => ({
+    default: mod.Footer,
+  }))
+);
+
+function SectionSkeleton() {
+  return (
+    <div className="relative py-32 px-6 bg-black">
+      <div className="max-w-7xl mx-auto">
+        <div className="h-16 bg-white/5 rounded mb-8 w-2/3 mx-auto animate-pulse" />
+        <div className="h-6 bg-white/5 rounded mb-20 w-1/2 mx-auto animate-pulse" />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <div key={i} className="h-80 bg-white/5 rounded-2xl animate-pulse" />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <>
+      <Suspense fallback={null}>
+        <LoadingScreen />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        <Navbar />
+      </Suspense>
+
+      {/* Fixed cinematic 3D background */}
+      <ScrollScene />
+
+      {/* Scrollable foreground content */}
+      <div id="scroll-root" className="relative z-10">
+        <main>
+          <Suspense fallback={<SectionSkeleton />}>
+            <HeroSection />
+          </Suspense>
+
+          <Suspense fallback={<SectionSkeleton />}>
+            <WhySranSection />
+          </Suspense>
+
+          <Suspense fallback={<SectionSkeleton />}>
+            <MedicineSearchSection />
+          </Suspense>
+
+          <Suspense fallback={<SectionSkeleton />}>
+            <PrescriptionUploadSection />
+          </Suspense>
+
+          <Suspense fallback={<SectionSkeleton />}>
+            <ReviewsSection />
+          </Suspense>
+
+          <Suspense fallback={<SectionSkeleton />}>
+            <GallerySection />
+          </Suspense>
+
+          <Suspense fallback={<SectionSkeleton />}>
+            <LocationHoursSection />
+          </Suspense>
+        </main>
+
+        <Suspense fallback={<div className="h-96 bg-black" />}>
+          <Footer />
+        </Suspense>
+      </div>
+    </>
   );
 }
